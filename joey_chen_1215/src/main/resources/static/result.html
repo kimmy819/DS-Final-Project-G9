@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - G18 Search</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="results-header">
+        <div class="header-content">
+            <a href="index.html" class="logo-small">G18</a>
+            <div class="search-box small">
+                <input type="text" id="searchInput" onkeypress="handleEnter(event)">
+                <button onclick="performSearch()">Search</button>
+            </div>
+        </div>
+    </header>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <main class="results-container" id="results-container">
+        <div id="loading" class="loading hidden">Searching the cosmos...</div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard" class="hidden">
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card pink">
+                    <div class="label">Total Results</div>
+                    <div class="value" id="kpi-total">0</div>
+                </div>
+                <div class="kpi-card blue">
+                    <div class="label">Average Score</div>
+                    <div class="value" id="kpi-avg">0.0</div>
+                </div>
+                <div class="kpi-card purple">
+                    <div class="label">Successful</div>
+                    <div class="value" id="kpi-success">0</div>
+                </div>
+                <div class="kpi-card orange">
+                    <div class="label">Max Score</div>
+                    <div class="value" id="kpi-max">0.0</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <h3>Overall Score Distribution</h3>
+                    <canvas id="chart-distribution"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>AI Summary</h3>
+                    <div id="ai-summary-content" class="ai-text"></div>
+                </div>
+            </div>
+
+            <!-- Export Row -->
+            <div class="export-row">
+                <button onclick="exportCSV()" class="btn-export">Download CSV</button>
+                <button onclick="exportJSON()" class="btn-export">Download JSON</button>
+            </div>
+
+            <h2 class="section-title">Detailed Analysis</h2>
+            <div id="results-list" class="results-list">
+                <!-- Results injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="search.js?v=2"></script>
+    <script>
+        // Load on start
+        window.onload = function () {
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+
+            if (query) {
+                document.getElementById('searchInput').value = query;
+                executeSearch(query);
+            }
+        }
+        function handleEnter(e) {
+            if (e.key === 'Enter') performSearch();
+        }
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query) window.location.href = `result.html?q=${encodeURIComponent(query)}`;
+        }
+    </script>
+</body>
+
+</html>
